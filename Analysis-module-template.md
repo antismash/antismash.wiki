@@ -1,13 +1,15 @@
+The following is a minimal skeleton of an analysis module, with inline comments used to add extra information for new developers.
+
+Once the module has been added as a subdirectory in `antismash/modules` it will need to be imported in `antismash/main.py` and added to the `antismash.main.get_analysis_modules()` return value.
+
+If a module needs to prepare databases or stores training state, it should also add a `prepare_data` function similar to the [hmm_detection](antismash/detection/hmm_detection/__init__.py) or [lanthipeptide](antismash/modules/lanthipeptides/__init__.py) modules.
+
 ```
 # License: GNU Affero General Public License v3 or later
 # A copy of GNU AGPL v3 should have been included in this software package in LICENSE.txt.
 
 """ Replace this text with a description of the module.
     It can also include references for the method implemented.
-
-    Once your module can run, add it the antismash.main.get_analysis_modules()
-    return value.
-
 """
 
 # start with standard library imports
