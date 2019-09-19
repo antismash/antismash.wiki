@@ -1,12 +1,5 @@
 # antiSMASH 5 
 
-## Goal
-To make antiSMASH more reliable and to improve the readability and layout the codebase.
-
-To do this, all incoming code needs to be of a reasonable standard. This includes tests, documentation (of code and data), and so on.
-
-Version 5 is also opportunity to change the layout of the project to something that is more robust and easier to manage.
-
 ## Layout concept
 ### General layout
 The `antismash` package has several main sub-packages:
@@ -19,6 +12,7 @@ The `antismash` package has several main sub-packages:
 There is also a `databases` subdirectory which is the default search location that antiSMASH searches for large databases (e.g. the PFAM database). It is not intended to be populated in this repository due to the size of the databases. 
 
 ### Module layout
+Apart from `__init__.py`, `data`, `test`, and `external`, all other names below can (and should) be changed to an informative name.
 ```
 modulename/
 ├── __init__.py
@@ -28,7 +22,7 @@ modulename/
 │   ├── known_proteins.fasta
 │   └── scripts/
 │       └── rebuild.py
-├── external/      # contains a subdir with each included external program/lib/etc
+├── external/      # contains a subdir with each included external program/lib/etc, if relevant
 └── test/
     ├── data/
     │   ├── diamond_output_sample.txt
@@ -39,7 +33,7 @@ modulename/
     └── test_othername.py
 ```
 
-Each module should contain an `__init__.py`, intended to contain the functions that every module is expected to have (e.g. `get_args()`, `check_prereqs()`, `run_on_record()`). Multiple files should be used to split up code into relevant chunks. These files should be named based on the code they contain. Reference data used by the module should be in `data/`. External libraries, scripts or programs shipped with the module should be stored in `external` instead of at the top level of the module. Tests for the module should be located in a `test` directory, with any test data being in `test/data`.
+Each module should contain an `__init__.py`, intended to contain the functions that every module is expected to have (e.g. `get_args()`, `check_prereqs()`, `run_on_record()`). See [here](analysis-module-template) for an analysis module template. Multiple files should be used to split up code into relevant chunks. These files should be named based on the code they contain. Reference data used by the module should be in `data/`. External libraries, scripts or programs shipped with the module should be stored in `external` instead of at the top level of the module. Tests for the module should be located in a `test` directory, with any test data being in `test/data`.
 
 Tests should be split into three sections:
 - Unit tests (file prefix `test_`): These test small chunks of code. They should not take more than a few seconds and they should not invoke any external commands (though mocking is fine).
@@ -72,6 +66,6 @@ Further things to avoid:
         for l in v:
             ...`
  is negligible compared to the time it takes to fix or update that code).
-- Huge functions, if it's over 50 lines, start looking if there's sections you can reasonably carve out into a separate function
+- Huge functions, if it's over 50 lines, start looking to see if there's sections you can reasonably carve out into a separate function
 - Scripts that can only be run on the command line
 - Circular dependencies with imports, if the sections are that tightly bound there will be problems later on
