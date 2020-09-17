@@ -45,6 +45,8 @@ While not part of a specific module, end-to-end tests should exist. These tests 
 
 ## Contribution requirements
 
+If you're new to git and/or GitHub, see the [barebones git introduction](minimal-git-guide).
+
 In order to keep things reliable and to simplify future work, all contributions should include the following:
 - A high-level description of the goal of the module and how the goal is achieved
 - Tests that cover the meaningful sections of the contribution
