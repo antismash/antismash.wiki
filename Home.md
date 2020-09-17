@@ -45,7 +45,7 @@ While not part of a specific module, end-to-end tests should exist. These tests 
 
 ## Contribution requirements
 
-If you're new to git and/or GitHub, see the [barebones git introduction](minimal-git-guide).
+If you're new to git and/or GitHub, see GitHub's [Getting Started](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) guide and [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) guide.
 
 In order to keep things reliable and to simplify future work, all contributions should include the following:
 - A high-level description of the goal of the module and how the goal is achieved
