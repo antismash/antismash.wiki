@@ -1,0 +1,55 @@
+# How to create a new antiSMASH release
+
+Internal documentation on how to create a new antiSMASH release.
+
+## Local machine
+* Create a version bump commit, and get the PR for it merged
+* Use `git tag` to find the release tag of the last release
+* Use `git shortlog <last-tag>.. > changes.txt` to create the changelog for the release notes file.
+* Edit `changes.txt` to add more high-level release notes. Remember to add a link to the manuscript when releasing a new major release.
+* Tag the new release using `git tag -s -F changes.txt <major>-<minor>-<patch>`
+* Double-check everything looks like expected by using `git show <major>-<minor>-<patch>`. You should see the release notes, a GPG signature block, and your version bump commit.
+* Push the new tag using `git push origin master --tags`
+
+## GitHub
+
+* Go to https://github.com/antismash/antismash/releases and click "Draft a new release" on the upper right corner.
+* Put in your newly-created tag name into the tag textbox. You might need to select it from the drop-down of available tags again if GitHub claims the tag is new.
+* Copy the content of your `changes.txt` file into the text box. I like to use triple-backticks around the detailed list of changes.
+
+## Slack
+
+* Tell the bot to create a new release tarball by running `!deploy antismash-release-tarball <major>-<minor>-<patch>`
+
+## Building docker containers
+
+**TODO**: Move the docker container repository to GitHub
+
+### standalone-lite
+
+* Update the version in the `VERSION` file.
+* Update the `Dockerfile`s, both the regular and the `non-free` version.
+* Update the version tags to use in the `download_antismash_databases` and `run_antismash` wrapper scripts.
+* Run `./build.sh`, then `./publish.sh`.
+
+### webservice
+
+* Update the version in the `VERSION` file.
+* Update the `Dockerfile`.
+* Run `./build.sh`, then `./publish.sh`.
+
+### standalone
+
+* Update the version in the `VERSION` file.
+* Update the `Dockerfile`s, both the regular and the `non-free` version.
+* Update the version tags to use in the `download_antismash_databases` and `run_antismash` wrapper scripts.
+* Run `./build.sh`, then `./publish.sh`.
+
+## Slack
+
+* Tell the bot to deploy the new stable image using `!deploy antismash-stable`
+
+## Bonus
+
+* Check the `asd_config.toml` files for antismash and fungismash are configured to run the right images.
+* Announce new version on Twitter
