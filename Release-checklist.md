@@ -49,7 +49,12 @@ Internal documentation on how to create a new antiSMASH release.
 
 * Tell the bot to deploy the new stable image using `!deploy antismash-stable`
 
+## Documentation
+
+* Add any new release notes and updates to the [antismash docs repository](https://github.com/antismash/documentation)
+
 ## Bonus
 
 * Check the `asd_config.toml` files for antismash and fungismash are configured to run the right images.
 * Announce new version on Twitter
+* Rebuild the bacterial (NZ_CP042324.1) and fungal (AAHF00000000.1) example outputs, and tell the bot to deploy them using `!deploy example <job-id>`
