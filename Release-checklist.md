@@ -20,6 +20,7 @@ Internal documentation on how to create a new antiSMASH release.
 ## Slack
 
 * Tell the bot to create a new release tarball by running `!deploy antismash-release-tarball <major>-<minor>-<patch>`
+* On the shared `/data/downloads/releases`, update the `latest` symlink to point at the current release dir.
 
 ## Building docker containers
 
@@ -31,6 +32,7 @@ Internal documentation on how to create a new antiSMASH release.
 * Update the `Dockerfile`s, both the regular and the `non-free` version.
 * Update the version tags to use in the `download_antismash_databases` and `run_antismash` wrapper scripts.
 * Run `./build.sh`, then `./publish.sh`.
+* Copy the `download_antismash_databases` and `run_antismash` scripts into `/data/downloads/releases/<current-release>` as `download_antismash_databases` and `docker-run_antismash-lite`.
 
 ### webservice
 
@@ -42,8 +44,9 @@ Internal documentation on how to create a new antiSMASH release.
 
 * Update the version in the `VERSION` file.
 * Update the `Dockerfile`s, both the regular and the `non-free` version.
-* Update the version tags to use in the `download_antismash_databases` and `run_antismash` wrapper scripts.
+* Update the version tags to use in the`run_antismash` wrapper script.
 * Run `./build.sh`, then `./publish.sh`.
+* Copy the `run_antismash` script into `/data/downloads/releases/<current-release>` as `docker-run_antismash-full`.
 
 ## Slack
 
