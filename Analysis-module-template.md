@@ -1,8 +1,9 @@
 The following is a minimal skeleton of an analysis module, with inline comments used to add extra information for new developers.
 
-Once the module has been added as a subdirectory in `antismash/modules` it will need to be imported in `antismash/main.py` and added to the `antismash.main.get_analysis_modules()` return value.
+Create a directory within `antismash/modules/` with the name of your analysis module (e.g. `antismash/modules/newmodule`, then create `__init__.py` with the following template and fill it in or adjust it to suit. Once there it will automatically be included in available analysis modules.
 
-If a module needs to prepare databases or stores training state, it should also add a `prepare_data` function similar to the [hmm_detection](antismash/detection/hmm_detection/__init__.py) or [lanthipeptide](antismash/modules/lanthipeptides/__init__.py) modules.
+
+If a module needs to prepare databases or stores training state, it should also add a `prepare_data` function similar to the [hmm_detection](https://github.com/antismash/antismash/blob/master/antismash/detection/hmm_detection/__init__.py) or [lanthipeptide](https://github.com/antismash/antismash/blob/master/antismash/modules/lanthipeptides/__init__.py) modules. Similarly, if the module has HTML output, then any of the modules with an `html_output.py` will be useful examples (e.g. [lanthipeptide](https://github.com/antismash/antismash/blob/master/antismash/modules/lanthipeptides/html_output.py) again).
 
 ```
 # License: GNU Affero General Public License v3 or later
