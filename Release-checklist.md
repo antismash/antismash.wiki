@@ -3,6 +3,7 @@
 Internal documentation on how to create a new antiSMASH release.
 
 ## Local machine
+* Pin all dependencies to a specific version
 * Create a version bump commit, and get the PR for it merged
 * Use `git tag` to find the release tag of the last release
 * Use `git shortlog <last-tag>.. > changes.txt` to create the changelog for the release notes file.
