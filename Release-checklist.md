@@ -24,8 +24,7 @@ Internal documentation on how to create a new antiSMASH release.
 * On the shared `/data/downloads/releases`, update the `latest` symlink to point at the current release dir.
 
 ## Building docker containers
-
-**TODO**: Move the docker container repository to GitHub
+(see [antismash/containers](https://github.com/antismash/containers) for docker files)
 
 ### standalone-lite
 
