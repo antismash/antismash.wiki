@@ -1,4 +1,4 @@
-# antiSMASH 5 
+# antiSMASH 5+ 
 
 ## Layout concept
 ### General layout
