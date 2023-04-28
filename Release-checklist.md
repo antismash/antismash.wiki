@@ -11,7 +11,7 @@ Internal documentation on how to create a new antiSMASH release.
 * Edit `changes.txt` to add more high-level release notes. Remember to add a link to the manuscript when releasing a new major release.
 * Tag the new release using `git tag -s -F changes.txt <major>-<minor>-<patch>`
 * Double-check everything looks like expected by using `git show <major>-<minor>-<patch>`. You should see the release notes, a GPG signature block, and your version bump commit.
-* Push the new tag using `git push origin master --tags`
+* Push the new tag using `git push origin --tags`
 
 ## GitHub
 
