@@ -23,7 +23,7 @@ Internal documentation on how to create a new antiSMASH release.
 ## Slack
 
 * Tell the bot to create a new release tarball by running `!deploy antismash-release-tarball <major>-<minor>-<patch>`
-* On the shared `/data/downloads/releases`, update the `latest` symlink to point at the current release dir.
+* Update the current release number in `/glusterfs/downloads/dl-fancyindex-theme/footer_releases.html`
 
 ## Building docker containers
 (see [antismash/containers](https://github.com/antismash/containers) for docker files)
