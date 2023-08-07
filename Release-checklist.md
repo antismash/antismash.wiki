@@ -6,6 +6,7 @@ Internal documentation on how to create a new antiSMASH release.
 * For a new major/minor release, branch off into a `<major>-<minor>-stable` branch.
 * Pin all dependencies to a specific version (or narrow range)
 * Create a version bump commit, and get the PR for it merged
+* Update the local branch in order to tag the right patch.
 * Use `git tag` to find the release tag of the last release
 * Use `git shortlog <last-tag>.. > changes.txt` to create the changelog for the release notes file.
 * Edit `changes.txt` to add more high-level release notes. Remember to add a link to the manuscript when releasing a new major release.
