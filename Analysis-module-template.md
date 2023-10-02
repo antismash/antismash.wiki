@@ -5,7 +5,7 @@ Create a directory within `antismash/modules/` with the name of your analysis mo
 
 If a module needs to prepare databases or stores training state, it should also add a `prepare_data` function similar to the [hmm_detection](https://github.com/antismash/antismash/blob/master/antismash/detection/hmm_detection/__init__.py) or [lanthipeptide](https://github.com/antismash/antismash/blob/master/antismash/modules/lanthipeptides/__init__.py) modules. Similarly, if the module has HTML output, then any of the modules with an `html_output.py` will be useful examples (e.g. [lanthipeptide](https://github.com/antismash/antismash/blob/master/antismash/modules/lanthipeptides/html_output.py) again).
 
-```
+```python
 # License: GNU Affero General Public License v3 or later
 # A copy of GNU AGPL v3 should have been included in this software package in LICENSE.txt.
 
