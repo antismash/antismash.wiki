@@ -108,8 +108,8 @@ def get_arguments() -> ModuleArgs:
 
     # an example toggle to turn on your analysis, if not set to always be enabled
     # can also be used to turn on/off extra features of your analysis
-    args.add_analysis_toggle('--template-analysis',     # the option as it appears on the command line
-                             dest='template_analysis',  # the storage location in the antismash Config object
+    args.add_analysis_toggle('analysis',  # the option as it would appear on the command line without prefix, e.g. "--{prefix}-analysis"
+                             dest='analysis',  # the storage location in the antismash Config object, e.g. "{prefix}_analysis"
                              default=False,             # disabled by default
                              action='store_true',       # enabled if --template-analysis is given on the commandline
                              # and finally, text to show when the user runs with --help
@@ -117,8 +117,8 @@ def get_arguments() -> ModuleArgs:
                                   "database of antiSMASH-predicted clusters.")
 
     # an example option setting a specific value
-    args.add_option('--template-cutoff',     # the option as it appears on the command line
-                    dest='template_cutoff',  # as it appears in the antismash Config object
+    args.add_option('cutoff',     # the option as it appears on the command line
+                    dest='cutoff',  # as it appears in the antismash Config object
                     type=float,              # the type of the option (int, str, float, ...)
                     default=0.65,            # the default value of the option
                     help="Lowest GC content to annotate TTA codons at (default: %(default)s).")
