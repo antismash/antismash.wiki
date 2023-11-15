@@ -4,7 +4,7 @@ Internal documentation on how to create a new antiSMASH release.
 
 ## Local machine
 * For a new major/minor release, branch off into a `<major>-<minor>-stable` branch.
-* Pin all dependencies to a specific version (or narrow range)
+* Pin all dependencies to a specific version (or narrow range), then **test** with a new environment
 * Create a version bump commit, and get the PR for it merged
 * Update the local branch in order to tag the right patch.
 * Use `git tag` to find the release tag of the last release
