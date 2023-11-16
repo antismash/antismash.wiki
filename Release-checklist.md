@@ -53,6 +53,7 @@ Internal documentation on how to create a new antiSMASH release.
 ## Slack
 
 * Tell the bot to deploy the new stable image using `!deploy antismash-stable`
+* If any dispatcher updates are required, deploy those after the image is deployed
 
 ## Documentation
 
