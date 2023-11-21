@@ -4,8 +4,10 @@ Internal documentation on how to create a new antiSMASH release.
 
 ## Local machine
 * For a new major/minor release, branch off into a `<major>-<minor>-stable` branch.
-* Pin all dependencies to a specific version (or narrow range), then **test** with a new environment
-* Create a version bump commit, and get the PR for it merged
+* Push the branch to the main repository with the same HEAD as master
+* Pin all dependencies to a specific version (or narrow range) and commit it
+* Bump the version in `antismash/__main__.py` and commit it
+* Create a pull request for the new branch (this tests the new environment)
 * Update the local branch in order to tag the right patch.
 * Use `git tag` to find the release tag of the last release
 * Use `git shortlog <last-tag>.. > changes.txt` to create the changelog for the release notes file.
