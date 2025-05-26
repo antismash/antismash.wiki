@@ -33,22 +33,20 @@ Internal documentation on how to create a new antiSMASH release.
 ### standalone-lite
 
 * Update the version in the `VERSION` file.
-* Update the `Dockerfile`s, both the regular and the `non-free` version.
-* Update the version tags to use in the `download_antismash_databases` and `run_antismash` wrapper scripts.
+* Update the `Dockerfile`, if needed.
 * Run `./build.sh`, then `./publish.sh`.
 * Copy the `download_antismash_databases` and `run_antismash` scripts into `/data/downloads/releases/<current-release>` as `download_antismash_databases` and `docker-run_antismash-lite`.
 
 ### webservice
 
 * Update the version in the `VERSION` file.
-* Update the `Dockerfile`.
+* Update the `Dockerfile`, if needed.
 * Run `./build.sh`, then `./publish.sh`.
 
 ### standalone
 
 * Update the version in the `VERSION` file.
-* Update the `Dockerfile`s, both the regular and the `non-free` version.
-* Update the version tags to use in the`run_antismash` wrapper script.
+* Update the `Dockerfile`, if needed.
 * Run `./build.sh`, then `./publish.sh`.
 * Copy the `run_antismash` script into `/data/downloads/releases/<current-release>` as `docker-run_antismash-full`.
 
