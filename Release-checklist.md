@@ -35,7 +35,7 @@ Internal documentation on how to create a new antiSMASH release.
 * Update the version in the `VERSION` file.
 * Update the `Dockerfile`, if needed.
 * Run `./build.sh`, then `./publish.sh`.
-* Copy the `download_antismash_databases` and `run_antismash` scripts into `/data/downloads/releases/<current-release>` as `download_antismash_databases` and `docker-run_antismash-lite`.
+* Copy the `download_antismash_databases_{docker,podman}` and `{docker,podman}-run_antismash-lite` scripts into `/data/downloads/releases/<current-release>`.
 
 ### webservice
 
@@ -48,7 +48,7 @@ Internal documentation on how to create a new antiSMASH release.
 * Update the version in the `VERSION` file.
 * Update the `Dockerfile`, if needed.
 * Run `./build.sh`, then `./publish.sh`.
-* Copy the `run_antismash` script into `/data/downloads/releases/<current-release>` as `docker-run_antismash-full`.
+* Copy the `{docker,podman}-run_antismash-full` script into `/data/downloads/releases/<current-release>`.
 
 ## Slack
 
