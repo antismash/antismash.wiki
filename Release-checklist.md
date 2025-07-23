@@ -58,6 +58,7 @@ Internal documentation on how to create a new antiSMASH release.
 ## Documentation
 
 * Add any new release notes and updates to the [antismash docs repository](https://github.com/antismash/documentation)
+* Update any relevant sections of this Github wiki (e.g. rule keyword documentation when changes occur)
 
 ## Bonus
 
