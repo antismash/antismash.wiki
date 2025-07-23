@@ -136,3 +136,9 @@ This condition is given a list of profile identifiers and a minimum quantity of 
 While all of the `minimum()` functionality can be replicated with simple conditions, e.g. `minimum(1, [A, B, C, D])` is equivalent to `A or B or C or D`. However, this becomes awkward very quickly. For example, the equivalent of `minimum(2, [A, B, C])` is much the lengthier `(A and B) or (A and C) or (B and C)`.
 
 NOTE: the `minimum` condition cannot currently be used within a `cds` condition.
+
+### `repeatable`
+This condition is a variant of `minimum`, where it allows for the quantity to be made up of repeated profiles.
+For example, `repeatable(3, [A, B, C])` would be satisfied by one each of `A`, `B`, and `C`, as well as two `A` and one `B`.
+
+NOTE: as with the `minimum` condition, `repeatable` cannot currently be used within a `cds` condition.
