@@ -64,4 +64,4 @@ Internal documentation on how to create a new antiSMASH release.
 
 * Check the `asd_config.toml` files for antismash and fungismash are configured to run the right images.
 * Announce new version on BlueSky
-* Rebuild the bacterial (NZ_CP042324.1) and fungal (AAHF00000000.1) example outputs, and tell the bot to deploy them using `!deploy example <job-id>`
+* Rebuild the bacterial (upload our copy of NC_003888.3 to keep the SCO locus tags, RefSeq has broken those) and fungal (AAHF00000000.1) example outputs, and tell the bot to deploy them using `!deploy example <job-id>`
