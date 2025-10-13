@@ -33,15 +33,7 @@ modulename/
     └── test_othername.py
 ```
 
-Each module should contain an `__init__.py`, intended to contain the functions that every module is expected to have (e.g. `get_args()`, `check_prereqs()`, `run_on_record()`). See [here](analysis-module-template) for an analysis module template. Multiple files should be used to split up code into relevant chunks. These files should be named based on the code they contain. Reference data used by the module should be in `data/`. External libraries, scripts or programs shipped with the module should be stored in `external` instead of at the top level of the module. Tests for the module should be located in a `test` directory, with any test data being in `test/data`.
-
-Tests should be split into three sections:
-- Unit tests (file prefix `test_`): These test small chunks of code. They should not take more than a few seconds and they should not invoke any external commands (though mocking is fine).
-- Integration tests (file prefix `integration_`): These tests can take longer and invoke external commands. By this point the module itself should be thoroughly tested.
-
-Testing is performed with with `pytest`, as such all tests should begin with `test_`, whether they are standalone functions within a test file or methods of a `unittest.TestCase`.
-
-While not part of a specific module, end-to-end tests should exist. These tests are for the whole of antiSMASH, including runs of multiple modules at once and checking the outputs. A module should also have its output tested.
+Each module should contain an `__init__.py`, intended to contain the functions that every module is expected to have (e.g. `get_args()`, `check_prereqs()`, `run_on_record()`). See [here](analysis-module-template) for an analysis module template. Multiple files should be used to split up code into relevant chunks. These files should be named based on the code they contain. Reference data used by the module should be in `data/`. External libraries, scripts or programs shipped with the module should be stored in `external` instead of at the top level of the module. Tests for the module, see the testing section below.
 
 ## Contribution requirements
 
@@ -73,3 +65,52 @@ Further things to avoid:
 - Huge functions, if it's over 50 lines, start looking to see if there's sections you can reasonably carve out into a separate function
 - Scripts that can only be run on the command line
 - Circular dependencies with imports, if the sections are that tightly bound there will be problems later on
+
+### Testing
+
+Testing aims to have decently high code, and preferably branch, coverage.
+
+Tests should be located in a `test` subdirectory for the relevant module, with any test data being in `test/data`.
+
+Tests should be split into three sections:
+- Unit tests (file prefix `test_`): These test small chunks of code. They should take less than a few seconds and they should not invoke any external commands/binaries (though mocking is fine).
+- Integration tests (file prefix `integration_`): These tests can take longer and invoke external commands. By this point the module itself should be thoroughly tested.
+
+Testing is performed with with `pytest`, as such all tests should begin with `test_`, whether they are standalone functions within a test file or methods of a `unittest.TestCase`.
+
+While not part of a specific module, end-to-end tests should exist. These tests are for the whole of antiSMASH, including runs of multiple modules at once and checking the outputs. A module should also have its output tested.
+
+### Typing
+
+All additions should have valid and, where possible, accurate type hints. To ensure that typing is valid, use `mypy antismash`. Avoid the use of the `Any` type unless absolutely necessary.
+
+### Documentation
+
+All public classes, functions, and methods should have docstrings, unless the method is an override of a parent class with no parameter changes.
+
+The docstring style for functions is:
+```
+def func(a: <typehint>, b: <typehint>) -> <typehint>:
+    """ Description of the function's purpose/policy.
+
+        Arguments:
+            a: a description of the first argument and what it's used for/will happen to it
+            b: ...
+
+        Returns:
+            a description of the return value, if any
+```
+
+Class docstrings should describe the class' intended purpose and contents.
+
+For other examples, see existing code. Note that some existing docstrings might not match this style, as they were likely written prior to setting this standard.
+
+If adding a larger analysis module or significantly modifying an existing module. Please, also create a matching pull request to the [help documentation](https://github.com/antismash/documentation/tree/master/docs/modules) to describe the new/updated functionality. Depending on the changes, this may not be necessary.
+
+### Linting
+Please use `flake8` and `pylint` on your changes as you go, fixing the issues as you find them. Some of pylint's objections can be ignored in some circumstances, such as when a large amount of branching is required and it exceeds what pylint considers good code. However, these shouldn't always be ignored.
+
+### Continuous integration
+All pull requests are required to pass the continuous integration checks. This includes passing all tests, no typing errors, no pylint errors, 100% test file coverage, passing code coverage thresholds, etc.
+
+Please, don't use the CI automation as a replacement for local testing. It's a waste of our compute resources and your time. It will also send unnecessary email and other notification to the maintainers and anyone else following the PR. Consider setting up a pre-commit hook to test your changes as you make them, see [here](https://gist.github.com/SJShaw/727a64d78b7c1b602ecc897cb0509ad8) for an antiSMASH-specific example.
