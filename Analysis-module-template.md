@@ -144,6 +144,24 @@ def check_options(options: ConfigType) -> List[str]:
     return issues
 
 
+def prepare_data(logging_only: bool = False) -> list[str]:
+    """ Ensures packaged data is fully prepared
+
+        Arguments:
+            logging_only: whether to return error messages instead of raising exceptions
+
+        Returns:
+            a list of error messages (only if logging_only is True)
+    """
+    # This is where any once-off data preparation occurs.
+    # E.g. pressing HMMer databases, training and pickling an SVM, and so on
+
+    # The intent is to ensure that tasks that only need to happen once per antiSMASH installation
+    # or data update aren't repeated for every single antiSMASH invocation.
+
+    return []  # populated with any unrecoverable errors found in the process
+
+
 def check_prereqs(options: ConfigType) -> List[str]:
     """ Check that all prerequisites are present
 
@@ -157,8 +175,14 @@ def check_prereqs(options: ConfigType) -> List[str]:
     # that external programs are available, and so on
     # see antismash.detection.hmm_detection for an example of these
 
-    # if there are no external prerequisites, this can just return an empty list
-    return []
+    errors = []
+
+    # add checks for external prerequisites
+
+    # then ensure data is prepared
+    errors.extend(prepare_data(logging_only=True))
+
+    return errors
 
 
 def is_enabled(options: ConfigType) -> bool:
