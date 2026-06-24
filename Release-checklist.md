@@ -27,6 +27,10 @@ Internal documentation on how to create a new antiSMASH release.
 * Tell the bot to create a new release tarball by running `!deploy antismash-release-tarball <major>-<minor>-<patch>`
 * Update the current release number in `/glusterfs/downloads/dl-fancyindex-theme/footer_releases.html`
 
+## UI
+* Update the [download page](https://github.com/antismash/bacterial-ui/blob/master/app/download/download.html) of the web service
+* Deploy the new UI with `!deploy bacterial-ui` via Slack
+
 ## Building docker containers
 (see [antismash/containers](https://github.com/antismash/containers) for docker files)
 
